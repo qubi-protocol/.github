@@ -6,7 +6,7 @@
 
 **Post-quantum zero-knowledge proof protocol**
 
-[Website](https://qubi-frontend.vercel.app/) · [Run the demo](https://qubi-frontend.vercel.app/demo/) · [SDK and CLI](https://qubi-frontend.vercel.app/developers/) · [npm profile](https://www.npmjs.com/~qubi-protocol)
+[Website](https://qubi-frontend-six.vercel.app/) · [Run the demo](https://qubi-frontend-six.vercel.app/demo/) · [SDK and CLI](https://qubi-frontend-six.vercel.app/developers/) · [npm profile](https://www.npmjs.com/~qubi-protocol)
 
 </div>
 
