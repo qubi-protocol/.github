@@ -1,47 +1,46 @@
 <div align="center">
 
-<img src="./qubi.png" alt="qubi cyan ribbon Q" width="112" height="112" />
+<a href="https://qubi-frontend-six.vercel.app/"><img src="./hero.jpg" alt="qubi with its cyan ribbon Q in a particle accelerator tunnel" width="100%" /></a>
 
-# qubi
+### Post-quantum encryption and proof research for private file delivery
 
-**Verify the delivery.**
-
-Post-quantum encryption and zero-knowledge proof research for owner-approved file delivery.
-
-[Website](https://qubi-frontend-six.vercel.app/) · [Run the SDK demo](https://qubi-frontend-six.vercel.app/demo/#demo) · [Developer guide](https://qubi-frontend-six.vercel.app/developers/) · [V14 evidence](https://qubi-frontend-six.vercel.app/demo/#evidence) · [npm profile](https://www.npmjs.com/~qubi-protocol)
+[Fly the mission](https://qubi-frontend-six.vercel.app/demo/#mission) · [Plan an integration](https://qubi-frontend-six.vercel.app/developers/#architecture) · [Get the SDK](https://www.npmjs.com/package/@qubi-protocol/sdk) · [Inspect proof evidence](https://qubi-frontend-six.vercel.app/demo/#evidence)
 
 </div>
 
-An owner signs which files can be sent and who can recover them. qubi seals the files and gives each approved recipient a recovery entry. The proof research asks whether a public auditor can verify that the exact delivery follows the owner’s approval without seeing the file or its private keys.
+---
 
-## Build with qubi
+An encrypted delivery can be copied today and saved for a future attack. qubi seals new files for the people an owner approves, using post-quantum key establishment and an independent owner signature. The separate proof research asks what an auditor can verify while the file stays private.
 
-| Repository | Start here |
-| --- | --- |
-| [**protocol**](https://github.com/qubi-protocol/protocol) | [Batch format](https://github.com/qubi-protocol/protocol/blob/main/docs/PROTOCOL.md), [SDK release](https://github.com/qubi-protocol/protocol/releases/tag/v0.1.0), [CLI walkthrough](https://github.com/qubi-protocol/protocol/blob/main/docs/CLI.md), and public proof replay. |
-| [**backend**](https://github.com/qubi-protocol/backend) | Express API for the live synthetic SDK demo and public checks against the archived receipts. [API contract](https://github.com/qubi-protocol/backend/blob/main/docs/api.md) |
-| [**frontend**](https://github.com/qubi-protocol/frontend) | The interactive lab, developer guide, and recorded research results. |
-
-## From approval to recovery
-
-```mermaid
-flowchart TD
-    A["Owner-signed inventory + files"] --> B["qubi SDK or CLI"]
-    B --> C["Encrypted delivery"]
-    C --> D["Recipient opens with their own key"]
-    C --> E["Local audit checks the approval with private witnesses"]
-
-    F["Archived V14 delivery + receipt"] --> G["Public replay checks the exact pairing"]
+```text
+Owner approves    →    Sender seals    →    Existing transport    →    Recipient recovers
 ```
 
-The SDK uses **ML-KEM-768** for recipient key establishment and **ML-DSA-65** for owner approvals. It derives wrapping keys with HKDF-SHA-384 and protects file keys and payloads with AES-256-KW and AES-256-GCM. [Protocol specification](https://github.com/qubi-protocol/protocol/blob/main/docs/PROTOCOL.md)
+Start with a synthetic export in the live mission, then pick the encryption your team uses today in the integration planner. The lab runs the same public npm SDK you can install. [Live mission](https://qubi-frontend-six.vercel.app/demo/#mission) · [Integration planner](https://qubi-frontend-six.vercel.app/developers/#architecture)
 
-## Evidence and status
+## Repositories
 
-| 1.06 billion+ | 1,200+ | 22 |
-| :---: | :---: | :---: |
-| Research VM cycles | Recorded checks and model cases | Verified research receipts |
+| Project | What lives here |
+| --- | --- |
+| [**protocol**](https://github.com/qubi-protocol/protocol) | Batch v1 wire specification, TypeScript reference implementation, SDK, CLI, conformance suite, and archived proof replay. |
+| [**backend**](https://github.com/qubi-protocol/backend) | Next.js and TypeScript API running the public npm SDK and the archived receipt checks. [API contract](https://github.com/qubi-protocol/backend/blob/main/docs/api.md) |
+| [**frontend**](https://github.com/qubi-protocol/frontend) | Next.js and TypeScript flight mission, WebGPU scene, and Tailwind/shadcn integration planner. |
 
-VM cycles measure classical guest execution. The V14 public-only replay accepted two receipts for the exact encrypted one-byte delivery and rejected each against another valid delivery. [Recorded research](https://qubi-frontend-six.vercel.app/#evidence-counts) · [Reproduce V14](https://github.com/qubi-protocol/protocol/tree/main/research/v14)
+## Follow the delivery
 
-**Research alpha.** The SDK demo runs encryption, local audit, and recipient recovery. The exact verifier’s quantum soundness and proof-transcript privacy are open research questions. [Security model](https://github.com/qubi-protocol/protocol/blob/main/SECURITY.md)
+```mermaid
+flowchart LR
+    A["Owner signs approval"] --> B["qubi seals the files"]
+    B --> C["Your API, storage, or file transfer"]
+    C --> D["Recipient recovers the approved bytes"]
+    C --> E["Local audit checks recovery"]
+    F["Archived V14 receipt"] --> G["Public replay checks binding"]
+```
+
+**qubi has logged over 1.06 billion VM cycles, 1,200+ recorded checks and model cases, and 22 verified proof receipts.** VM cycles measure classical guest execution. [Recorded research](https://qubi-frontend-six.vercel.app/#evidence-counts)
+
+## Where qubi stands
+
+- The public SDK uses ML-KEM-768 for recipient key establishment and ML-DSA-65 for owner approvals. Its local audit uses private witnesses to check the delivery. [Batch format](https://github.com/qubi-protocol/protocol/blob/main/docs/PROTOCOL.md) · [CLI walkthrough](https://github.com/qubi-protocol/protocol/blob/main/docs/CLI.md)
+- The V14 research replay verifies two saved receipts for the exact encrypted delivery. Quantum soundness and transcript privacy for the concrete verifier remain open research questions. [Replay V14](https://github.com/qubi-protocol/protocol/tree/main/research/v14) · [Security scope](https://github.com/qubi-protocol/protocol/blob/main/SECURITY.md)
+- Sealing and recovery work off-chain. A future Solana anchor could give multiple organizations a public record of a commitment, with its own chain and upgrade assumptions. [Deployment model](https://github.com/qubi-protocol/protocol/blob/main/docs/ARCHITECTURE-SOLANA.md)
