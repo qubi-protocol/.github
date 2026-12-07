@@ -30,12 +30,23 @@ Start with a synthetic export in the live mission, then pick the encryption your
 ## Follow the delivery
 
 ```mermaid
-flowchart LR
-    A["Owner signs approval"] --> B["qubi seals the files"]
-    B --> C["Your API, storage, or file transfer"]
-    C --> D["Recipient recovers the approved bytes"]
-    C --> E["Local audit checks recovery"]
-    F["Archived V14 receipt"] --> G["Public replay checks binding"]
+---
+config:
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 28
+---
+flowchart TB
+    O["Owner signs approval"] --> S("qubi seals files")
+    S --> T["Existing transport"]
+    T --> R(["Recipient opens file"])
+    T --> A(["Local recovery audit"])
+    classDef input fill:#172333,stroke:#536b82,color:#e6edf3
+    classDef delivery fill:#0b2c3b,stroke:#4cb4cc,color:#ecfeff
+    classDef result fill:#123629,stroke:#6ac4a0,color:#ecfdf5
+    class O input
+    class S,T delivery
+    class R,A result
 ```
 
 **qubi has logged over 1.06 billion VM cycles, 1,200+ recorded checks and model cases, and 22 verified proof receipts.** VM cycles measure classical guest execution. [Recorded research](https://qubi-frontend-six.vercel.app/#evidence-counts)
