@@ -22,7 +22,7 @@ Start with a synthetic export in the live mission, then pick the encryption your
 
 | Project | What lives here |
 | --- | --- |
-| [**protocol**](https://github.com/qubi-protocol/protocol) | Batch v1 wire specification, TypeScript reference implementation, SDK, CLI, conformance suite, and archived proof replay. |
+| [**protocol**](https://github.com/qubi-protocol/protocol) | Batch v1 wire specification, TypeScript SDK and CLI, Rust Solana registry, conformance suite, and archived proof replay. |
 | [**backend**](https://github.com/qubi-protocol/backend) | Next.js and TypeScript API running the public npm SDK and the archived receipt checks. [API contract](https://github.com/qubi-protocol/backend/blob/main/docs/api.md) |
 | [**frontend**](https://github.com/qubi-protocol/frontend) | Next.js and TypeScript flight mission, WebGPU scene, and Tailwind/shadcn integration planner. |
 
@@ -43,4 +43,4 @@ flowchart LR
 
 - The public SDK uses ML-KEM-768 for recipient key establishment and ML-DSA-65 for owner approvals. Its local audit uses private witnesses to check the delivery. [Batch format](https://github.com/qubi-protocol/protocol/blob/main/docs/PROTOCOL.md) · [CLI walkthrough](https://github.com/qubi-protocol/protocol/blob/main/docs/CLI.md)
 - The V14 research replay verifies two saved receipts for the exact encrypted delivery. Quantum soundness and transcript privacy for the concrete verifier remain open research questions. [Replay V14](https://github.com/qubi-protocol/protocol/tree/main/research/v14) · [Security scope](https://github.com/qubi-protocol/protocol/blob/main/SECURITY.md)
-- Sealing and recovery work off-chain. A future Solana anchor could give multiple organizations a public record of a commitment, with its own chain and upgrade assumptions. [Deployment model](https://github.com/qubi-protocol/protocol/blob/main/docs/ARCHITECTURE-SOLANA.md)
+- The Rust registry records protocol versions and opaque delivery commitments for auditors. Sealing, recovery, and proof verification happen off-chain. [Solana Testnet registry](https://github.com/qubi-protocol/protocol/blob/main/docs/ARCHITECTURE-SOLANA.md)
